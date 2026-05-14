@@ -1,0 +1,211 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    background: #f5f7fb;
+}
+
+/* Main container */
+
+.container {
+    width: 85%;
+    margin: auto;
+    padding: 30px;
+    box-sizing: border-box;
+}
+
+.summary{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+    margin-bottom:15px;   /* reduce space */
+}
+
+.section{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,0.1);
+    margin-bottom:15px;   /* reduce space */
+}
+
+/* Headings */
+
+
+h1, h2 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+/* Forms */
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin: 6px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* Buttons */
+
+button {
+    background: #4F46E5;
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3730A3;
+}
+
+/* Tables */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+background:white;
+border-radius:8px;
+overflow:hidden;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+thead{
+background:#4F46E5;
+}
+
+thead th{
+color:white;
+padding:12px;
+text-align:center;
+font-weight:600;
+}
+
+tbody td{
+padding:12px;
+text-align:center;
+border-bottom:1px solid #eee;
+}
+
+tbody tr:hover{
+background:#f9fafb;
+}
+
+/* Cards */
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+/* Expense Table UI */
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:20px;
+background:white;
+border-radius:8px;
+overflow:hidden;
+box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+th{
+background:#4F46E5;
+color:white;
+padding:12px;
+text-align:left;
+}
+
+td{
+padding:10px;
+border-bottom:1px solid #eee;
+}
+
+tr:hover{
+background:#f9fafb;
+}
+
+/* Edit and Delete icons */
+
+a{
+text-decoration:none;
+font-size:18px;
+margin-right:10px;
+}
+
+table thead tr{
+background:#2962ff;
+}
+
+table thead th{
+color:white;
+font-weight:600;
+padding:12px;
+text-align:center;
+border:1px solid #ddd;
+}
+
+table tbody td{
+padding:12px;
+text-align:center;
+border:1px solid #ddd;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+background:white;
+}
+.navbar{
+    background:#2962ff;
+    color:white;
+    padding:15px 25px;
+    font-size:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-weight:bold;
+    font-size:20px;
+}
+
+.menu{
+    position:relative;
+}
+
+.menu-icon{
+    font-size:24px;
+    cursor:pointer;
+}
+
+.dropdown{
+    display:none;
+    position:absolute;
+    right:0;
+    top:40px;
+    background:white;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    border-radius:8px;
+    width:200px;
+    z-index:1000;
+}
+
+.dropdown a{
+    display:block;
+    padding:12px;
+    color:#333;
+    text-decoration:none;
+}
+
+.dropdown a:hover{
+    background:#f2f2f2;
+}

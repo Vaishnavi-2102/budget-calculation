@@ -1,0 +1,22 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<div class="container">
+
+<h2>Edit Expense</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<input type="text" name="commodity" value="{{ expense.category }}">
+
+<input type="number" step="0.01" name="amount" value="{{ expense.amount }}">
+
+<input type="number" step="0.01" name="quantity" value="{{ expense.quantity }}">
+
+<input type="date" name="date" value="{{ expense.date|date:'Y-m-d' }}">
+
+<button type="submit">Update</button>
+
+</form>
+</div>

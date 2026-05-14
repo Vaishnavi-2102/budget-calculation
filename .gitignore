@@ -1,0 +1,37 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django stuff:
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+
+# database
+*.sqlite3
+*.db
+
+# Environments
+venv/
+.env
+.venv/
+
+# IDE directories
+.vscode/
+
+# macOS
+.DS_Store
+
+# Python cache
+tests/__pycache__/
+**/__pycache__/
+
+# Ignore local settings
+local_settings.py
+
+# Ignore file uploads or temporary files
+*.swp
+*.swo

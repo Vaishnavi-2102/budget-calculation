@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Expense Analytics</title>
+
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+.chart-container{
+    width:80%;
+    margin:auto;
+    margin-top:40px;
+}
+
+h1,h2{
+    text-align:center;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+<h1>Expense Analytics</h1>
+<h2>Monthly Expense Analytics</h2>
+
+{% if monthly_data %}
+
+<div class="chart-container">
+    <canvas id="expenseChart"></canvas>
+</div>
+
+<script>
+
+const data = JSON.parse('{{ monthly_data|escapejs }}');
+
+const labels = Object.keys(data);
+const values = Object.values(data);
+
+const ctx = document.getElementById("expenseChart");
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Monthly Expense ₹',
+            data: values,
+            borderColor: '#4F46E5',
+            backgroundColor: 'rgba(79,70,229,0.2)',
+            borderWidth: 3
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: {
+                display: true
+            }
+        },
+        scales:{
+            y:{
+                beginAtZero:true
+            }
+        }
+    }
+});
+
+</script>
+
+{% else %}
+
+<p style="text-align:center;font-size:18px;">
+No expense data available yet.
+</p>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Profile</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+margin:0;
+background:#f4f6f9;
+}
+
+/* Navbar */
+
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:#2c7be5;
+color:white;
+padding:12px 20px;
+}
+
+.logo{
+font-size:18px;
+font-weight:bold;
+}
+
+.menu button{
+background:none;
+border:none;
+font-size:22px;
+color:white;
+cursor:pointer;
+}
+
+.dropdown{
+display:none;
+position:absolute;
+right:20px;
+top:55px;
+background:white;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+.dropdown a{
+display:block;
+padding:10px 20px;
+text-decoration:none;
+color:black;
+}
+
+.dropdown a:hover{
+background:#f2f2f2;
+}
+
+/* Page container */
+
+.container{
+width:500px;
+margin:40px auto;
+background:white;
+padding:30px;
+border-radius:8px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+h2{
+text-align:center;
+margin-bottom:25px;
+}
+
+input{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+
+button{
+background:#2c7be5;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#1a5fc4;
+}
+
+.back{
+display:block;
+margin-top:15px;
+text-align:center;
+text-decoration:none;
+color:#2c7be5;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<div class="navbar">
+<div class="logo">BudgetLens</div>
+
+<div class="menu">
+<button onclick="toggleMenu()">☰</button>
+
+<div id="dropdown" class="dropdown">
+<a href="{% url 'dashboard' %}">Dashboard</a>
+<a href="{% url 'logout' %}">Logout</a>
+</div>
+
+</div>
+</div>
+
+<!-- Profile Form -->
+
+<div class="container">
+
+<h2>User Profile</h2>
+
+<form method="POST">
+{% csrf_token %}
+
+<input type="text" name="name" placeholder="Your Name"
+value="{{ profile.name|default:'' }}">
+
+<input type="text" name="workplace" placeholder="Workplace"
+value="{{ profile.workplace|default:'' }}">
+
+<input type="number" name="salary" placeholder="Monthly Salary"
+value="{{ profile.salary|default:'' }}">
+
+<input type="number" name="emi" placeholder="Monthly EMI / Loan"
+value="{{ profile.emi|default:'' }}">
+
+<label>District</label>
+<select name="district">
+
+<option value="Alappuzha" {% if profile.district == "Alappuzha" %}selected{% endif %}>Alappuzha</option>
+
+<option value="Ernakulam" {% if profile.district == "Ernakulam" %}selected{% endif %}>Ernakulam</option>
+
+<option value="Idukki" {% if profile.district == "Idukki" %}selected{% endif %}>Idukki</option>
+
+<option value="Kannur" {% if profile.district == "Kannur" %}selected{% endif %}>Kannur</option>
+
+<option value="Kasaragod" {% if profile.district == "Kasaragod" %}selected{% endif %}>Kasaragod</option>
+
+<option value="Kollam" {% if profile.district == "Kollam" %}selected{% endif %}>Kollam</option>
+
+<option value="Kottayam" {% if profile.district == "Kottayam" %}selected{% endif %}>Kottayam</option>
+
+<option value="Kozhikode" {% if profile.district == "Kozhikode" %}selected{% endif %}>Kozhikode</option>
+
+<option value="Malappuram" {% if profile.district == "Malappuram" %}selected{% endif %}>Malappuram</option>
+
+<option value="Palakkad" {% if profile.district == "Palakkad" %}selected{% endif %}>Palakkad</option>
+
+<option value="Pathanamthitta" {% if profile.district == "Pathanamthitta" %}selected{% endif %}>Pathanamthitta</option>
+
+<option value="Thiruvananthapuram" {% if profile.district == "Thiruvananthapuram" %}selected{% endif %}>Thiruvananthapuram</option>
+
+<option value="Thrissur" {% if profile.district == "Thrissur" %}selected{% endif %}>Thrissur</option>
+
+<option value="Wayanad" {% if profile.district == "Wayanad" %}selected{% endif %}>Wayanad</option>
+
+</select>
+
+<button type="submit">Save Profile</button>
+
+</form>
+
+<a class="back" href="{% url 'dashboard' %}">⬅ Back to Dashboard</a>
+
+</div>
+
+<script>
+
+function toggleMenu(){
+let menu = document.getElementById("dropdown");
+
+if(menu.style.display === "block"){
+menu.style.display = "none";
+}
+else{
+menu.style.display = "block";
+}
+}
+
+</script>
+
+</body>
+</html>
